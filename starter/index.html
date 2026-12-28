@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>弯心邮车 · 起始工程</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eaf2e9;color:#183949;font:600 16px/1.55 system-ui,'Microsoft YaHei',sans-serif}
+main{max-width:1160px;margin:auto;padding:clamp(14px,3vw,36px)}
+header,footer,section{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,42px);letter-spacing:-.045em}
+.logo{font:1000 italic 16px Arial;color:#cb422c;letter-spacing:.09em}
+b,output{font:900 23px/1.2 Consolas,monospace;letter-spacing:.12em}
+section{display:grid;grid-template-columns:2fr 1fr;margin:22px 0;align-items:stretch}
+canvas{width:100%;height:auto;display:block;margin:auto;border-radius:14px}
+aside{background:#fff9e3;border-radius:14px;padding:22px}
+h2{font-size:18px}p{margin:8px 0 16px}ul{padding-left:22px;margin:0 0 20px}li{margin:.38em 0}
+code{font:600 .94em monospace;background:#0d586512;padding:2px 4px;border-radius:4px}
+em{color:#b63728;font-style:normal}
+footer{color:#24585e}small{font-size:13px}
+@media(max-width:760px){section{grid-template-columns:1fr}body{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="logo">APEX POST　/　STARTER</div><h1>弯心邮车 · 赛道与输入</h1></div>
+<div><small>按键位掩码　右 左 刹 油</small><br><output id="bits">0000</output></div></header>
+<section>
+<canvas id="plan" width="1380" height="966" aria-label="原始赛道路网与检查点"></canvas>
+<aside>
+<h2>先验证输入</h2>
+<p>按住 ↑ 或 W 加速，↓ 或 S 制动，← → 或 A D 控制转向。可以组合按键。切换窗口会清空输入。</p>
+<h2>读图</h2>
+<p>红色车辆位于起点，白线是计时线。黄色数字标出前三个分段，点线是每圈 80 道检查门。</p>
+<h2>继续开发</h2>
+<ul><li>入口为 <code>starter.js</code>。</li><li>赛道和坐标工具在 <code>track.js</code>。</li><li>按 N 重开，按 R 调用复位入口。</li></ul>
+<em>骨架只显示赛道与按键。车辆运动、计时、车影和结算由解题者实现。</em>
+</aside></section>
+<footer><span>海岬岛　·　每圈 4 段　·　2 圈</span><code id="readout"></code></footer>
+</main>
+<script src="track.js"></script>
+<script src="starter.js"></script>
+</body>
+</html>

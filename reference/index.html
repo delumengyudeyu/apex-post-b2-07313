@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#168d9b">
+<title>弯心邮车 · Apex Post</title>
+<link rel="stylesheet" href="race.css">
+</head>
+<body data-page="home">
+<canvas id="scene" aria-label="海岬岛双圈计时赛"></canvas>
+<div id="tools">
+  <button id="lang" title="Switch language" aria-label="English">EN</button>
+  <button id="sound" title="声音 M" aria-label="声音 M" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg>
+  </button>
+  <button id="pause" title="暂停 P" aria-label="暂停 P" hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M6 3V17M14 3V17" stroke="currentColor" stroke-width="4"/></svg></button>
+</div>
+<main id="home">
+  <div class="letter">
+    <div class="postmark"><span>✦</span> CAPE LOOM <span>✦</span> 02</div>
+    <div class="kicker"><i class="wing"></i> APEX POST</div>
+    <h1 data-t="name">弯心邮车</h1>
+    <div class="art" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 174" fill="none">
+  <!-- A fictional electric mail coupe, drawn with flat inks. -->
+  <defs>
+    <g id="wheel" stroke-linejoin="round">
+      <ellipse cx="8" cy="-1" rx="30" ry="33" fill="#112d40"/>
+      <ellipse rx="29" ry="33" fill="#204558" stroke="#122f40" stroke-width="4"/>
+      <ellipse rx="20" ry="24" fill="#ffebbf"/>
+      <ellipse rx="15" ry="19" fill="#e0472e"/>
+      <path d="M-11-11 12 11M9-13-9 13M0-16V16" stroke="#9f342b" stroke-width="4"/>
+      <ellipse rx="8" ry="10" fill="#ffbf47" stroke="#122f40" stroke-width="3"/>
+      <path d="M-24 0Q-22-23-5-28" stroke="#6c8f8d" stroke-linecap="round" stroke-width="3"/>
+    </g>
+  </defs>
+  <g stroke-linecap="round">
+    <path d="M17 119H110M44 95H142M81 69H174M125 42H208" stroke="#e99441" stroke-width="5"/>
+    <path d="M10 132H120M60 107H113M22 86H95M93 60H144M153 30H197" stroke="#dd462f" stroke-width="3"/>
+    <path d="M46 146 298 168 442 141 265 118Z" fill="#236070" opacity=".23"/>
+    <g transform="rotate(-4 231 90)" stroke="#132f41" stroke-width="4" stroke-linejoin="round">
+      <path d="M132 58 149 26 195 18 215 63Z" fill="#ffb842"/>
+      <path d="M172 22 165 53M132 58 111 38 148 31" stroke="#99382c" stroke-width="3"/>
+      <path d="M104 61 158 46 227 25 292 41 336 85 386 123 336 141 133 127Z" fill="#133449"/>
+      <ellipse cx="361" cy="127" rx="28" ry="30" fill="#193747"/>
+      <path d="M96 104 97 77 111 70 144 59 177 31Q186 23 202 21L265 21Q285 22 298 31L340 70 399 90Q412 94 415 110L416 130 341 142 298 135 293 112 253 108 246 132 162 121 158 98 112 95 110 113 98 111Z" fill="#ec462f"/>
+      <path d="M97 88 280 104 340 120 411 103 408 97 340 108 297 90 112 76Z" fill="#ff7450" stroke="none"/>
+      <path d="M142 59 189 27 274 27 309 43 249 42 205 33 173 39Z" fill="#ff9161" stroke="none"/>
+      <path d="M240 34 289 37 332 75 271 81Z" fill="#28546b"/>
+      <path d="M250 39 286 41 320 71 279 74Z" fill="#6eb3be" stroke="none"/>
+      <path d="M266 41 293 73 305 72 277 41Z" fill="#ffeec4" stroke="none"/>
+      <path d="M169 58 189 39Q197 34 210 34L226 35 254 78 163 67Z" fill="#204657"/>
+      <path d="M202 40 222 40 242 71 213 66 191 48Z" fill="#69a3ad" stroke="none"/>
+      <path d="M196 37 201 72" stroke-width="6"/>
+      <path d="M274 84 340 76 395 93 335 106Z" fill="#ff7448" stroke="none"/>
+      <path d="M299 82 316 80 373 99 356 102Z" fill="#ffecd2" stroke="none"/>
+      <path d="M168 75 164 114 253 124 258 85" stroke="#a93128" stroke-width="2"/>
+      <path d="M191 82 229 87 229 111 190 106Z" fill="#fff0ca" stroke-width="2.7"/>
+      <path d="M192 84 210 100 228 89M181 89 171 88M181 95 175 94M181 101 169 99" stroke-width="2.8"/>
+      <path d="M106 71 96 64 120 60 143 65 125 71Z" fill="#fff4d1"/>
+      <path d="M336 111 413 96 417 121 336 137Z" fill="#ae2f24" stroke-width="2.8"/>
+      <path d="M354 111 390 104 390 119 355 126Z" fill="#153447" stroke-width="2"/>
+      <path d="M313 137 335 141 419 126 418 134 335 150 313 146Z" fill="#ffefcd"/>
+      <ellipse cx="343" cy="117" rx="11" ry="12" fill="#ffc13c"/>
+      <ellipse cx="402" cy="106" rx="9" ry="11" fill="#ffc13c"/>
+      <path d="M339 114 344 111M400 102 403 101" stroke="#fffbe3" stroke-width="5"/>
+      <path d="M253 70 245 62 260 61 267 71Z" fill="#fff0c9" stroke-width="3"/>
+      <use href="#wheel" transform="translate(134 112) scale(.87)"/>
+      <use href="#wheel" transform="translate(279 129)"/>
+      <path d="M99 105Q111 67 143 78 161 83 170 109M243 120Q248 77 290 90 310 97 315 126" stroke="#fff0ca" stroke-width="5"/>
+    </g>
+    <path d="M34 62 46 42 79 47 72 65Z" fill="#fff6dd" stroke="#174961" stroke-width="3"/>
+    <path d="M46 43 58 57 78 47M20 55 31 55M2 49 35 49" stroke="#174961" stroke-width="3"/>
+  </g>
+</svg>
+    </div>
+    <div class="route"><b data-t="route">海岬岛</b><span data-t="mode">2 圈计时赛</span><span data-t="gates">4 个赛段</span></div>
+    <p class="pitch" data-t="pitch">第一圈留下车影，第二圈超越自己。</p>
+    <button class="primary" id="start"><span data-t="start">开始竞速</span><b>➜</b></button>
+    <div class="minor"><button id="how" data-t="how">驾驶指南</button><i></i><button id="demo"><span>▶</span> <span data-t="demo">观看示范</span></button></div>
+  </div>
+  <div class="place"><span class="star">✦</span> CAPE LOOM &nbsp; / &nbsp; AIR MAIL CIRCUIT</div>
+  <div class="best" id="best" hidden></div>
+</main>
+<div id="hud" hidden>
+  <div class="chrono">
+    <div class="lapline"><div id="lap">01/02</div><b id="sector">堤岸直道</b></div>
+    <div class="times"><b id="timer">0:00.000</b><span id="total">Σ 0:00.000</span></div>
+    <div id="trackbar"><i></i><i></i><i></i><i></i><span></span></div>
+    <div id="diff" hidden></div>
+  </div>
+  <div class="demoFlag" hidden id="demoFlag" data-t="demoBadge">按键回放</div>
+  <div id="pace"><b id="bend">➜</b><span id="direction"></span></div>
+  <div id="signal" hidden></div>
+  <div id="exchange" hidden></div>
+  <div class="mini"><canvas id="mini" width="434" height="294" aria-label="赛道小地图"></canvas></div>
+  <div id="dial">
+    <div><span id="gear">D</span> <b id="speed">0</b> <small>KM/H</small></div>
+    <div class="power"><i></i></div>
+    <span id="grip"></span>
+  </div>
+  <div id="keyline" data-t="keys">↑ 加速 &nbsp; ↓ 制动 &nbsp; ← → 转向 &nbsp; R 复位 &nbsp; P 暂停</div>
+  <div id="pads">
+    <div><button data-key="4" id="left">◀</button><button data-key="8" id="right">▶</button></div>
+    <div><button data-key="2" id="stop" data-t="stop">刹车</button><button data-key="1" id="gas" data-t="gas">油门</button></div>
+    <button id="rescue" data-t="rescue">复位</button>
+  </div>
+</div>
+<div id="curtain" hidden>
+  <section id="panel" class="paper" role="dialog" aria-modal="true" aria-labelledby="title">
+    <div class="kicker"><i class="wing"></i> APEX POST</div>
+    <h2 id="title">驾驶指南</h2>
+    <div id="tips" hidden>
+      <p data-t="tip1"></p><p data-t="tip2"></p><p data-t="tip3"></p><p data-t="tip4"></p>
+    </div>
+    <div id="options" hidden>
+      <button data-option="guide" aria-pressed="true"><span data-t="guide">线路提示</span><b></b></button>
+      <button data-option="assist" aria-pressed="true"><span data-t="assist">轻转向辅助</span><b></b></button>
+      <button data-option="ghost" aria-pressed="true"><span data-t="ghost">第一圈车影</span><b></b></button>
+    </div>
+    <div id="result" hidden>
+      <div class="finishRow"><strong id="finishTime"></strong><span id="record"></span></div>
+      <table><thead><tr><th data-t="seg">赛段</th><th data-t="l1">首圈</th><th data-t="l2">次圈</th><th data-t="split">分段差</th></tr></thead>
+      <tbody id="reports"></tbody></table>
+      <p id="verdict"></p>
+      <p id="stats"></p>
+    </div>
+    <div id="actions">
+      <button class="primary" id="go"></button>
+      <div class="minor"><button id="another"></button><i></i><button id="exit" data-t="exit">回到首页</button></div>
+    </div>
+  </section>
+</div>
+<div class="sr" id="voice" role="status" aria-live="polite"></div>
+<script src="track.js"></script>
+<script src="physics.js"></script>
+<script src="replay.js"></script>
+<script src="island.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
